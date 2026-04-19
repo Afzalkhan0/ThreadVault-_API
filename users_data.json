@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Riya Bira",
+        "email": "32riya.test1@gmail.com",
+        "gender": "female",
+        "status": "active"
+    },
+    {
+        "name": "Amit",
+        "email": "92aamit.test2@gmail.com",
+        "gender": "male",
+        "status": "inactive"
+    },
+    {
+        "name": "Sneha",
+        "email": "98sneha.test3@gmail.com",
+        "gender": "female",
+        "status": "active"
+    },
+    {
+        "name": "Rahul",
+        "email": "09rahul.test4@gmail.com",
+        "gender": "male",
+        "status": "active"
+    }
+]

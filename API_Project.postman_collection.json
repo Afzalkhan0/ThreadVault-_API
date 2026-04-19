@@ -1,0 +1,356 @@
+{
+  "info": {
+    "_postman_id": "8df0f994-453e-4eac-882b-07db2c510002",
+    "name": "API_Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54018707",
+    "_collection_link": "https://go.postman.co/collection/54018707-8df0f994-453e-4eac-882b-07db2c510002?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create_User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var responseBody=pm.response.json();\r",
+              "\r",
+              "pm.collectionVariables.set(\"user_id\",responseBody.id);\r",
+              "\r",
+              "const expectedSchema={\r",
+              "  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+              "  \"title\": \"Generated schema for Root\",\r",
+              "  \"type\": \"object\",\r",
+              "  \"properties\": {\r",
+              "    \"name\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"email\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"gender\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"status\": {\r",
+              "      \"type\": \"string\"\r",
+              "    }\r",
+              "  },\r",
+              "  \"required\": [\r",
+              "    \"name\",\r",
+              "    \"email\",\r",
+              "    \"gender\",\r",
+              "    \"status\"\r",
+              "  ]\r",
+              "}\r",
+              "\r",
+              "pm.test(\"Status Code\",function(){\r",
+              "    pm.expect(pm.response.code).to.be.eql(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Schema Validation of Response Body\",function(){\r",
+              "    pm.expect(responseBody).to.have.jsonSchema(expectedSchema);\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Performance is Good\",function(){\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Response Body is not empty\", function(){\r",
+              "    pm.expect(responseBody).not.to.be.null;\r",
+              "})\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9e35b893dc196a6dfca6c295f9f9489e06c87d9f9108914fefa59c35d41371a5",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "  {\r\n        \"name\": \"{{name}}\",\r\n        \"email\": \"{{email}}\",\r\n        \"gender\": \"{{gender}}\",\r\n        \"status\": \"{{status}}\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{URL}}",
+          "host": [
+            "{{URL}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "All_Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "var responseBody= pm.response.json();\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.eq(200);\r",
+              "})\r",
+              "\r",
+              "pm.test(\"New User is present in All_Users\", function () {\r",
+              "    pm.expect(checkUserInArray()).to.be.eql(pm.collectionVariables.get(\"user_id\"));\r",
+              "})\r",
+              "\r",
+              "function checkUserInArray(responseBod) {\r",
+              "addedUser=responseBody.find(user=>user.id==pm.collectionVariables.get(\"user_id\"));\r",
+              "return addedUser.id;\r",
+              "}\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9e35b893dc196a6dfca6c295f9f9489e06c87d9f9108914fefa59c35d41371a5",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{URL}}",
+          "host": [
+            "{{URL}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get_User_details",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9e35b893dc196a6dfca6c295f9f9489e06c87d9f9108914fefa59c35d41371a5",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{URL}}/{{user_id}}",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update_User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var  response = pm.response.json();\r",
+              "pm.test(\"Request Has Status Code 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Details are updated\",function(){\r",
+              "    pm.expect(response.name).to.be.eql(pm.collectionVariables.get(\"updated_userName\"))\r",
+              "})\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var reqData=pm.request.body.raw;\r",
+              "\r",
+              "var requestData =JSON.parse(reqData);\r",
+              "\r",
+              "pm.collectionVariables.set(\"updated_userName\", requestData.name);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9e35b893dc196a6dfca6c295f9f9489e06c87d9f9108914fefa59c35d41371a5",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "  {\r\n        \"name\": \"Afzal Khan\",\r\n        \"email\": \"1-.example@gmail.com\",\r\n        \"gender\": \"male\",\r\n        \"status\": \"inactive\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{URL}}/{{user_id}}",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete_User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Data Has Been Deleted\",function(){\r",
+              "    pm.response.to.have.status(204);\r",
+              "})\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9e35b893dc196a6dfca6c295f9f9489e06c87d9f9108914fefa59c35d41371a5",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{URL}}/{{user_id}}",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "user_id",
+      "value": ""
+    },
+    {
+      "key": "updated_userName",
+      "value": ""
+    }
+  ]
+}
